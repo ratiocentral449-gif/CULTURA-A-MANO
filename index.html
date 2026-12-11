@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CULTURA A MANO | Arte y Formación Cultural</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ENCABEZADO PRINCIPAL -->
+  <header class="site-header">
+    <div class="header-top">
+      <!-- Arriba a la izquierda: Nombre del proyecto -->
+      <div class="brand-area">
+        <a href="#inicio" class="brand-title" data-nav="inicio">CULTURA A MANO</a>
+        <span class="brand-tagline">Formación artística y encuentros culturales en tu ciudad</span>
+      </div>
+
+      <!-- Menú hamburguesa con checkbox -->
+      <nav class="main-nav" aria-label="Navegación principal">
+        <input type="checkbox" id="menu-toggle" class="menu-checkbox" aria-label="Abrir menú de navegación" />
+        <label for="menu-toggle" class="hamburger-label" title="Menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </label>
+
+        <ul class="nav-links">
+          <li><button type="button" class="nav-btn active" data-nav="inicio">Inicio</button></li>
+          <li><button type="button" class="nav-btn" data-nav="exposiciones">Exposiciones</button></li>
+          <li><button type="button" class="nav-btn" data-nav="presentaciones">Presentaciones</button></li>
+          <li><button type="button" class="nav-btn" data-nav="actividades">Actividades</button></li>
+          <li><button type="button" class="nav-btn" data-nav="horarios">Horarios</button></li>
+          <li class="auth-controls" id="authHeaderControls">
+            <button type="button" class="btn-outline" id="openLoginBtn">Iniciar sesión</button>
+            <button type="button" class="btn-primary" id="openRegisterBtn">Registrarse</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Barra de control de navegación y deshacer acciones -->
+    <div class="history-toolbar" id="historyToolbar">
+      <div class="history-actions">
+        <button type="button" class="btn-tool" id="btnGoBack" disabled>← Volver a sección anterior</button>
+        <button type="button" class="btn-tool" id="btnGoHome">🏠 Página principal</button>
+        <button type="button" class="btn-tool btn-undo" id="btnUndo" disabled>↩ Deshacer última acción (<span id="undoCount">0</span>)</button>
+      </div>
+      <div class="session-status" id="sessionStatusBanner">
+        Modo visitante — <a href="#" id="quickRegisterLink">Regístrate</a> para reservar actividades.
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-container">
+
+    <!-- ================= SECCIÓN 1: INICIO (PÁGINA PRINCIPAL) ================= -->
+    <section id="view-inicio" class="page-view active">
+      
+      <!-- Bloque superior izquierdo: Buscador principal e información del proyecto -->
+      <div class="hero-left-block">
+        <div class="search-box-primary">
+          <label for="projectSearchInput" class="sr-only">Buscar información del proyecto</label>
+          <input
+            type="search"
+            id="projectSearchInput"
+            placeholder="🔍 Buscar sobre presentaciones, exposiciones, actividades o formación artística..."
+          />
+          <button type="button" id="clearProjectSearch" class="btn-clear">Limpiar</button>
+        </div>
+
+        <!-- Información del proyecto inmediatamente abajo del buscador -->
+        <article class="project-info-card" id="projectInfoContainer">
+          <h1>¿De qué trata CULTURA A MANO?</h1>
+          <p class="project-lead" data-searchable>
+            <strong>CULTURA A MANO</strong> es una plataforma cultural descentralizada dedicada a acercar el arte a la comunidad mediante <strong>presentaciones escénicas, exposiciones visuales y actividades culturales</strong> en distintas sedes de la ciudad.
+          </p>
+
+          <div class="pillars-grid" id="projectPillars">
+            <div class="pillar-item" data-searchable>
+              <h3>🎨 Formación Artística Integral</h3>
+              <p>Impulsamos el desarrollo creativo de niños, jóvenes y adultos mediante talleres prácticos y acompañamiento de artistas locales.</p>
+            </div>
+            <div class="pillar-item" data-searchable>
+              <h3>🏛️ Exposiciones Abiertas</h3>
+              <p>Muestras itinerantes de pintura, fotografía, cerámica y arte popular instaladas en centros culturales y espacios vecinales.</p>
+            </div>
+            <div class="pillar-item" data-searchable>
+              <h3>💃 Presentaciones en Vivo</h3>
+              <p>Espectáculos de danza tradicional, música, teatro y narración oral programados semanalmente en múltiples sedes.</p>
+            </div>
+            <div class="pillar-item" data-searchable>
+              <h3>🤝 Actividades Participativas</h3>
+              <p>Laboratorios comunitarios, recorridos guiados y círculos de aprendizaje diseñados para que el público sea protagonista.</p>
+            </div>
+          </div>
+          <p id="noProjectResults" class="empty-msg hidden">No se encontraron coincidencias con tu búsqueda en la descripción del proyecto.</p>
+        </article>
+      </div>
+
+      <!-- Desde el inicio de la mitad de la página: Menú en fila + Acceso + Multimedia centrada -->
+      <div class="mid-page-section">
+        <div class="mid-row-bar">
+          <nav class="mid-row-menu" aria-label="Menú rápido de secciones">
+            <button type="button" class="row-menu-item" data-nav="exposiciones">Exposiciones</button>
+            <button type="button" class="row-menu-item" data-nav="presentaciones">Presentaciones</button>
+            <button type="button" class="row-menu-item" data-nav="actividades">Actividades</button>
+            <button type="button" class="row-menu-item" data-nav="horarios">Horarios</button>
+          </nav>
+
+          <div class="mid-auth-group" id="midAuthGroup">
+            <button type="button" class="btn-outline" data-open-login>Iniciar sesión</button>
+            <button type="button" class="btn-primary" data-open-register>Registrarse</button>
+          </div>
+        </div>
+
+        <!-- Abajo en el medio de la mitad de la página: Imagen cultural y abajo de ella un video de danzas -->
+        <div class="mid-center-media">
+          <figure class="media-card">
+            <img
+              src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=900&q=80"
+              alt="Danza tradicional y expresión artística en escenario"
+              class="culture-image"
+            />
+            <figcaption>Muestra de Danza Tradicional y Expresión Escénica — Encuentro Cultural en Sedes.</figcaption>
+          </figure>
+
+          <div class="media-card video-wrapper">
+            <h3>Video destacado: Danzas y Expresión Cultural</h3>
+            <video
+              controls
+              preload="metadata"
+              poster="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=900&q=80"
+              class="culture-video"
+            >
+              <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+              Tu navegador no soporta la reproducción de video HTML5.
+            </video>
+            <p class="video-caption">Registro audiovisual de talleres de movimiento, ritmo y formación artística comunitaria.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN 2: EXPOSICIONES ================= -->
+    <section id="view-exposiciones" class="page-view">
+      <div class="section-header">
+        <h2>Exposiciones Culturales</h2>
+        <p>Recorre muestras de arte contemporáneo, fotografía documental y arte tradicional en nuestras sedes.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="content-card">
+          <img src="https://images.unsplash.com/photo-1531243269054-5ebf6f34081e?auto=format&fit=crop&w=700&q=80" alt="Galería de arte" />
+          <div class="card-body">
+            <span class="badge">Sede Centro Histórico</span>
+            <h3>Raíces Vivas: Textiles y Memoria</h3>
+            <p>Exposición colectiva que reúne piezas tejidas a mano y relatos visuales de maestros artesanos.</p>
+            <button type="button" class="btn-secondary" data-nav="horarios">Ver horarios en sede</button>
+          </div>
+        </article>
+
+        <article class="content-card">
+          <img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=700&q=80" alt="Exposición fotográfica" />
+          <div class="card-body">
+            <span class="badge">Sede Miraflores</span>
+            <h3>Rostros del Barrio en Movimiento</h3>
+            <p>Fotografía urbana que documenta los procesos de formación artística en espacios públicos.</p>
+            <button type="button" class="btn-secondary" data-nav="horarios">Ver horarios en sede</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN 3: PRESENTACIONES ================= -->
+    <section id="view-presentaciones" class="page-view">
+      <div class="section-header">
+        <h2>Presentaciones Escénicas</h2>
+        <p>Funciones abiertas de danza folklórica, música de cámara y teatro comunitario.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="content-card">
+          <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80" alt="Presentación de danza y música" />
+          <div class="card-body">
+            <span class="badge">Sede Barranco</span>
+            <h3>Gala de Danzas Regionales</h3>
+            <p>Elenco juvenil presenta coreografías tradicionales acompañadas de ensamble musical en vivo.</p>
+            <button type="button" class="btn-secondary" data-nav="horarios">Consultar horarios</button>
+          </div>
+        </article>
+
+        <article class="content-card">
+          <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=700&q=80" alt="Obra teatral" />
+          <div class="card-body">
+            <span class="badge">Sede San Borja</span>
+            <h3>Teatro Abierto: Historias Compartidas</h3>
+            <p>Obra participativa creada por los estudiantes de los talleres de formación artística.</p>
+            <button type="button" class="btn-secondary" data-nav="horarios">Consultar horarios</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN 4: ACTIVIDADES (TERCER SEGMENTO OBJETIVO) ================= -->
+    <section id="view-actividades" class="page-view">
+      <div class="section-header">
+        <h2>Actividades de Formación Artística</h2>
+        <p>Participa en nuestros talleres prácticos. <strong>Nota:</strong> Debes iniciar sesión o registrarte para habilitar el menú de reserva.</p>
+      </div>
+
+      <div class="activities-layout">
+        <div class="cards-grid">
+          <article class="content-card">
+            <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=700&q=80" alt="Taller de danza" />
+            <div class="card-body">
+              <span class="badge">Cupos limitados • S/ 25.00</span>
+              <h3>Taller de Danzas Tradicionales</h3>
+              <p>Aprende pasos fundamentales, ritmo y expresión corporal junto a instructores especializados.</p>
+            </div>
+          </article>
+
+          <article class="content-card">
+            <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=700&q=80" alt="Taller de pintura" />
+            <div class="card-body">
+              <span class="badge">Cupos limitados • S/ 30.00</span>
+              <h3>Laboratorio de Pintura y Muralismo</h3>
+              <p>Técnicas de color, composición y creación colectiva para principiantes y aficionados.</p>
+            </div>
+          </article>
+
+          <article class="content-card">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=80" alt="Taller de música" />
+            <div class="card-body">
+              <span class="badge">Cupos limitados • S/ 20.00</span>
+              <h3>Ensamble de Percusión y Ritmo</h3>
+              <p>Iniciación musical con instrumentos tradicionales y ejercicios de coordinación grupal.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Menú "Reserva aquí" (solo habilitado cuando el usuario está registrado/logueado) -->
+        <aside class="reservation-gate-box" id="activityReservationPanel">
+          <!-- Renderizado dinámicamente por script.js según estado de sesión -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN 5: HORARIOS Y SEDES ================= -->
+    <section id="view-horarios" class="page-view">
+      
+      <!-- Arriba a la derecha: Título "Horarios y Sedes" + botón Actualizar a su derecha + Buscador inmediatamente abajo -->
+      <div class="schedules-top-header">
+        <div class="schedules-title-wrapper">
+          <div class="title-and-update">
+            <h2>Horarios y Sedes</h2>
+            <button type="button" class="btn-update" id="btnRefreshSchedules">
+              🔄 Actualizar horarios
+            </button>
+          </div>
+
+          <div class="schedules-search-bar">
+            <label for="scheduleSearchInput" class="sr-only">Buscar sede, presentación u horario</label>
+            <input
+              type="search"
+              id="scheduleSearchInput"
+              placeholder="🔍 Buscar por sede, presentación u horario..."
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerta dinámica de verificación de cambio de horario según reserva -->
+      <div id="scheduleStatusAlert" class="schedule-alert hidden" role="status"></div>
+
+      <!-- Cuerpo de Horarios: Imágenes de sedes y horarios a la izquierda/centro + Cuadros a la derecha -->
+      <div class="schedules-main-grid">
+        
+        <!-- Listado de Sedes con imágenes y sus horarios por presentación -->
+        <div class="venues-list" id="venuesListContainer">
+          <!-- Renderizado dinámicamente desde script.js -->
+        </div>
+
+        <!-- Columna derecha: DISPONIBLE AHORA + Devolución de pago -->
+        <aside class="schedules-right-sidebar">
+          
+          <!-- Cuadro 1: DISPONIBLE AHORA -->
+          <div class="sidebar-box available-now-box" id="availableNowBox">
+            <div class="box-tag">● DISPONIBLE AHORA</div>
+            <h3>Sede cercana a tu ubicación</h3>
+            <p class="location-info">📍 <strong>Sede Miraflores – Centro Cultural</strong> (a 1.1 km de tu ubicación actual)</p>
+            <div class="convenient-slot" id="convenientSlotInfo">
+              <p><strong>Función recomendada hoy:</strong> Gala de Danzas Regionales</p>
+              <p><strong>Horario conveniente:</strong> Hoy — 18:30 hrs (Sala Principal)</p>
+              <p class="slot-note">Ideal si tu reserva anterior sufrió una reprogramación.</p>
+            </div>
+            <button type="button" class="btn-primary full-width" id="btnSwitchConvenientSlot">
+              Reasignar / Reservar este horario
+            </button>
+          </div>
+
+          <!-- Cuadro 2 (abajo): Devolución de lo pagado en la reserva -->
+          <div class="sidebar-box refund-box" id="refundBox">
+            <h3>💸 Devolución de Reserva</h3>
+            <p>¿Ya no puedes asistir? Solicita el reembolso íntegro de lo que pagaste en tu reserva.</p>
+            
+            <form id="refundForm" class="refund-form">
+              <label for="refundBookingSelect">Selecciona tu reserva pagada:</label>
+              <select id="refundBookingSelect" required>
+                <option value="">-- No tienes reservas activas --</option>
+              </select>
+
+              <label for="refundReason">Motivo (opcional):</label>
+              <input type="text" id="refundReason" placeholder="Ej. Cruce de horario o imprevisto" />
+
+              <button type="submit" class="btn-danger full-width" id="btnProcessRefund">
+                Solicitar devolución del pago
+              </button>
+            </form>
+            <div id="refundFeedback" class="feedback-text"></div>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER CON DERECHOS DE PRIVACIDAD DEL USUARIO -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <strong>CULTURA A MANO</strong>
+        <p>Promoviendo el acceso libre y la formación artística en todas nuestras sedes.</p>
+      </div>
+
+      <div class="footer-privacy">
+        <h4>Derechos de Privacidad del Usuario</h4>
+        <p>
+          Tus datos personales se protegen conforme a la Ley de Protección de Datos Personales. Tienes derecho a acceder, rectificar, cancelar y oponerte (Derechos ARCO) al tratamiento de tu información utilizada exclusivamente para gestionar tus reservas culturales.
+        </p>
+        <button type="button" class="btn-link" id="openPrivacyModalBtn">Ver política completa y ejercer derechos ARCO</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CULTURA A MANO — Todos los derechos reservados.</span>
+    </div>
+  </footer>
+
+  <!-- MODAL: INICIAR SESIÓN -->
+  <div class="modal-backdrop hidden" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="loginModal">✕</button>
+      <h3 id="loginModalTitle">Iniciar Sesión</h3>
+      <p>Ingresa con tu cuenta para acceder al menú de reservas en actividades y gestionar tus horarios.</p>
+      <form id="loginForm" class="modal-form">
+        <label for="loginEmail">Correo electrónico:</label>
+        <input type="email" id="loginEmail" required placeholder="usuario@correo.com" />
+
+        <label for="loginPassword">Contraseña:</label>
+        <input type="password" id="loginPassword" required placeholder="••••••••" />
+
+        <button type="submit" class="btn-primary full-width">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: REGISTRARSE -->
+  <div class="modal-backdrop hidden" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="registerModal">✕</button>
+      <h3 id="registerModalTitle">Crear Cuenta en CULTURA A MANO</h3>
+      <p>Regístrate para desbloquear el menú <strong>"Reserva aquí"</strong> en la sección de Actividades.</p>
+      <form id="registerForm" class="modal-form">
+        <label for="regName">Nombre completo:</label>
+        <input type="text" id="regName" required placeholder="Ej. Camila Torres" />
+
+        <label for="regEmail">Correo electrónico:</label>
+        <input type="email" id="regEmail" required placeholder="camila@correo.com" />
+
+        <label for="regPassword">Contraseña:</label>
+        <input type="password" id="regPassword" required minlength="4" placeholder="Mínimo 4 caracteres" />
+
+        <label class="checkbox-inline">
+          <input type="checkbox" id="regPrivacyConsent" required />
+          Acepto la política de privacidad y el uso de mis datos para reservas.
+        </label>
+
+        <button type="submit" class="btn-primary full-width">Registrarme ahora</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DERECHOS DE PRIVACIDAD -->
+  <div class="modal-backdrop hidden" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal="privacyModal">✕</button>
+      <h3 id="privacyModalTitle">Derechos de Privacidad del Usuario</h3>
+      <p>En <strong>CULTURA A MANO</strong> garantizamos la confidencialidad y seguridad de tu información:</p>
+      <ul class="privacy-list">
+        <li><strong>Acceso:</strong> Puedes consultar en cualquier momento qué datos y reservas tienes registrados.</li>
+        <li><strong>Rectificación:</strong> Puedes actualizar tu nombre o correo electrónico.</li>
+        <li><strong>Cancelación y Devolución:</strong> Puedes cancelar tus reservas, solicitar el reembolso de tus pagos y eliminar tu cuenta.</li>
+        <li><strong>Oposición:</strong> No compartimos tu información con terceros ni enviamos publicidad no autorizada.</li>
+      </ul>
+      <button type="button" class="btn-primary full-width" data-close-modal="privacyModal">Entendido</button>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICACIONES -->
+  <div id="toastNotification" class="toast hidden" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
